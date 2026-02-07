@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂 My Bestie 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink1:#ff5f9e;
+  --pink2:#ff0844;
+  --glass:rgba(255,255,255,.22);
+}
+
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(-45deg,var(--pink1),var(--pink2),#ff9acb);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  overflow:hidden;
+  color:#fff;
+}
+
+/* ================= PAGES ================= */
+.page{
+  display:none;
+  min-height:100vh;
+  padding:20px;
+  justify-content:center;
+  align-items:center;
+}
+.page.active{
+  display:flex;
+  animation:pageIn .8s ease;
+}
+
+/* ================= CARD ================= */
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  border-radius:30px;
+  padding:40px;
+  max-width:820px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,.25);
+}
+
+h1,h2,h3{
+  text-shadow:0 0 18px rgba(255,255,255,.6);
+}
+
+.name-glow{
+  font-size:2.4rem;
+  animation:glowPulse 2s infinite alternate;
+}
+
+/* ================= BUTTONS ================= */
+button{
+  margin:15px;
+  padding:14px 32px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,var(--pink2),var(--pink1));
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 0 22px rgba(255,0,120,.7);
+  transition:.35s;
+}
+button:hover{
+  transform:translateY(-4px) scale(1.08);
+  box-shadow:0 0 40px rgba(255,0,120,.9);
+}
+
+/* ================= INPUT ================= */
+input{
+  padding:14px;
+  width:85%;
+  max-width:420px;
+  border-radius:30px;
+  border:none;
+  margin-top:18px;
+  text-align:center;
+}
+
+/* ================= ENVELOPE ================= */
+#envelope{
+  display:none;
+  position:fixed;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:18px 36px;
+  background:#ff2f6d;
+  border-radius:50px;
+  cursor:pointer;
+  box-shadow:0 0 30px rgba(255,0,120,.9);
+  animation:bounce 1.4s infinite;
+  z-index:6;
+}
+
+/* ================= LETTER ================= */
+#letter{
+  display:none;
+  position:fixed;
+  inset:6%;
+  background:#fff;
+  color:#ff2f6d;
+  padding:36px;
+  border-radius:32px;
+  overflow-y:auto;
+  z-index:10;
+  animation:zoomIn .7s ease;
+}
+#letter img{
+  max-width:260px;
+  width:100%;
+  border-radius:18px;
+  margin:12px;
+}
+#letter i{
+  display:block;
+  margin:16px 0;
+  line-height:1.8;
+}
+
+/* ================= FLOATING HEARTS ================= */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  pointer-events:none;
+  animation:floatUp linear infinite;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(40px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes bounce{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(-10px)}
+}
+@keyframes zoomIn{
+  from{opacity:0;transform:scale(.7)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes glowPulse{
+  from{text-shadow:0 0 12px #ff5fa2}
+  to{text-shadow:0 0 28px #fff,0 0 55px #ff5fa2}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+<div class="card">
+<h1>WELCOME 💖 MERA BACCHA 💖</h1>
+<h2>A tiny quiz before your surprise ❔</h2>
+<button onclick="go(1)">Let’s Start 💫</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<div class="card">
+<h1>Where did we first meet 🫂?</h1>
+<button onclick="go(2)">Hostel Room</button>
+<button onclick="go(2)">Evening Attendance</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+<div class="card">
+<h1>How many birthdays we celebrated?</h1>
+<input type="number" placeholder="Enter count">
+<button onclick="go(3)">Next ➡️</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+<div class="card">
+<h1>Your favorite birthday 💕</h1>
+<input type="text" placeholder="From heart…">
+<button onclick="go(4)">Reveal ➡️</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+<div class="card">
+<h2>Keep smiling 😊</h2>
+<p>Some surprises are waiting for you…</p>
+<button onclick="showEnvelope()">Open Your Gift 💌</button>
+</div>
+</div>
+
+<div id="envelope" onclick="openLetter()">SURPRISE 🎁</div>
+
+<div id="letter">
+<h1 class="name-glow">Happy Birthday 🎊 Meri Jaan</h1>
+<b>Most Special Person In My Life ✨</b>
+
+<img src="https://png.pngtree.com/png-clipart/20250116/original/pngtree-colorful-birthday-cake-with-candles-and-confetti-png-image_20274111.png">
+<i>Riyoo, Hey, Beautiful 🌹💐 girl 👧 in the world🌎,first of all I’m really sorry that I couldn’t meet you and wish you on your birthday.
+I miss you so much.
+But please, always keep smiling—no tears in your eyes.
+May God always keep you happy, give you every happiness in life,
+and bless you with amazing friends.
+I wish you great success in everything you do,
+and may you never feel sad—ever. 💖🫂</i>
+<i> apaa hostel vich fights kita ne bhut jada  but pher v apa door nhi hoya kye var tu mera kol royi kde mai tera kol but still apa pher v ekhda c, apni friendship to sara MSB jealousy krda c mainu v jealosy hude c jado tu mera too elava kisa hor nu v bolani de c bhut enjoy kita apa bhut jada .</i>
+<i> But, main tenu thank u kehna for everything  specially tu mnu jinna sikha da nhi ta syd ajj v mai pehla aditi bnyi rehde te sara din kisa na kisa lyi roode rehde but thanks to you tu mainu ena strong kr deta thank u so much baby.</i>    
+
+<i>
+Thank you for making me stronger and better.
+Because of you, I learned to stand for myself.
+Thank you for everything, my baby 💕
+</i>
+
+<img src="https://i.fbcd.co/products/original/fc929b87a67af7946d189507f30eb9ab1359b4f54af6fb0498915be7702a3d18.jpg">
+<img src="https://i.pinimg.com/originals/56/cc/4b/56cc4b83a3b29d97959db4e361eab426.jpg">
+<img src="https://www.desicomments.com/wp-content/uploads/2017/02/Tom-And-Jerry-Smiling.jpg">
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+let i=0;
+
+function go(n){
+  pages[i].classList.remove('active');
+  i=n;
+  pages[i].classList.add('active');
+}
+
+function showEnvelope(){
+  document.getElementById("envelope").style.display="block";
+}
+
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+  document.getElementById("envelope").style.display="none";
+}
+
+/* Floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=16+Math.random()*20+"px";
+  h.style.animationDuration=5+Math.random()*3+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},450);
+</script>
+
+</body>
+</html>
